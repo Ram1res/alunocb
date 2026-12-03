@@ -1,0 +1,16 @@
+/* Palavra por palavra: sobe 16 px e aparece em 320 ms; 230 ms entre uma e outra.
+   Peso 600 com destaque em 800: a Gilroy Thin some sobre o terracota (contraste
+   4,5:1 no limite). Com a Gilroy Light/Regular, dá para chegar mais perto do vídeo. */
+.rise { margin: 0; font-size: clamp(19px, 1.9vw, 30px); font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
+.word { display: inline-block; }
+.strong { font-weight: 800; letter-spacing: -0.02em; }
+:global([data-motion="on"]) .rise .word { opacity: 0; transform: translateY(16px); }
+/* A transição só existe ao tocar: ligar o modo com movimento não anima nada. */
+:global([data-motion="on"]) .rise[data-in] .word {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    transform 320ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  transition-delay: calc(var(--d, 0ms) + var(--i) * 230ms);
+}

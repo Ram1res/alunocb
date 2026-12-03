@@ -1,0 +1,85 @@
+/* "Marque no seu calendário". Estado final (sem movimento) primeiro. */
+.stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+:global([data-motion="on"]) .stage { position: sticky; top: 0; }
+
+.copy {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 22%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.second { max-width: 34ch; margin: 0; font-size: clamp(16px, 1.4vw, 21px); font-weight: 600; line-height: 1.4; letter-spacing: -0.005em; }
+.tile {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 120px;
+  margin: 18px 0 0;
+  padding: 12px 18px 14px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+.tileLabel { font-size: 10px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; }
+.tileDay { font-size: clamp(40px, 4vw, 56px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+/* Texto da pílula na cor do fundo da tela */
+
+/* Faixa terracota da base com o despertador em cima */
+.bandWrap { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; will-change: transform; }
+.band {
+  position: absolute;
+  inset: 0;
+  background: #a44728;
+  color: #ffd9b6;
+}
+.dots { position: absolute; top: 14px; left: var(--gutter); display: flex; gap: 5px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.clock { position: absolute; left: 50%; bottom: 100%; width: min(170px, 36vw); height: auto; margin-bottom: -18%; transform: translateX(-50%); }
+.clock { margin-bottom: calc(min(170px, 36vw) * -0.3); }
+
+/* Estampa ondulada bem fraca (só depois da virada para terracota) */
+.waves {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='160' viewBox='0 0 90 160'%3E%3Cg fill='none' stroke='%23ffd9b6' stroke-width='1.2'%3E%3Cpath d='M15 0c14 20 14 60 0 80s-14 60 0 80'/%3E%3Cpath d='M45 0c14 20 14 60 0 80s-14 60 0 80'/%3E%3Cpath d='M75 0c14 20 14 60 0 80s-14 60 0 80'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 90px 160px;
+  pointer-events: none;
+}
+
+/* ---------- Sequência (só com movimento) ----------
+   Parte 1 toca ao entrar (data-in): a faixa sobe e o despertador sobe com um quique.
+   Parte 2 segue a rolagem (--p da seção), então é contínua e volta ao rolar para
+   cima: a faixa com o despertador desce e sai (--a), a tela vira terracota na
+   metade, e entram o aviso (--b) e o cartão (--c). */
+.stage {
+  --a: clamp(0, calc((var(--p, 1) - 0.4) / 0.12), 1);
+  --b: clamp(0, calc((var(--p, 1) - 0.5) / 0.12), 1);
+  --c: clamp(0, calc((var(--p, 1) - 0.57) / 0.12), 1);
+}
+:global([data-motion="on"]) .bandWrap { transform: translateY(calc(var(--a) * 160%)); opacity: calc(1 - var(--a) * 0.6); }
+:global([data-motion="on"]) .band { transform: translateY(100%); }
+:global([data-motion="on"]) .stage[data-in] .band { transform: none; transition: transform 650ms cubic-bezier(0.22, 0.8, 0.3, 1) 300ms; }
+:global([data-motion="on"]) .clock { opacity: 0; }
+:global([data-motion="on"]) .stage[data-in] .clock { opacity: 1; animation: clockUp 900ms cubic-bezier(0.22, 0.8, 0.3, 1) 650ms both; }
+@keyframes clockUp {
+  0% { transform: translate(-50%, 120%); }
+  70% { transform: translate(-50%, -7%); }
+  86% { transform: translate(-50%, 2%); }
+  100% { transform: translate(-50%, 0); }
+}
+:global([data-motion="on"]) .second { opacity: var(--b); transform: translateY(calc((1 - var(--b)) * 16px)); }
+:global([data-motion="on"]) .tile { opacity: var(--c); transform: translateY(calc((1 - var(--c)) * 16px)); }
+:global([data-motion="on"]) .waves { opacity: calc(var(--b) * 0.09); }
+
+@media (max-width: 899px) {
+  .copy { top: 18%; }
+  .bandWrap { height: 36%; }
+}
+
+/* Sem movimento: só o texto e as datas (a faixa e o despertador ficariam por cima). */
+:global([data-story]:not([data-motion="on"])) .bandWrap { display: none; }

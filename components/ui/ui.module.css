@@ -1,0 +1,142 @@
+/* ---------- Botão ---------- */
+.button {
+  --b-bg: var(--vinho);
+  --b-fg: var(--pessego);
+  --b-border: var(--vinho);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: var(--line) solid var(--b-border);
+  border-radius: 999px;
+  background: var(--b-bg);
+  color: var(--b-fg);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+  touch-action: manipulation;
+  user-select: none;
+}
+.button svg { width: 22px; height: 22px; flex: none; transition: transform var(--dur) var(--ease-out); }
+.button:active { transform: scale(0.97); }
+.button[disabled], .button[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+@media (hover: hover) {
+  .button:hover svg { transform: translateX(4px); }
+}
+
+.primary:hover { --b-bg: var(--ferrugem); --b-border: var(--ferrugem); --b-fg: var(--papel); }
+.secondary { --b-bg: transparent; --b-fg: currentColor; --b-border: currentColor; }
+.secondary:hover { --b-bg: var(--tinta); --b-fg: var(--papel); --b-border: var(--tinta); }
+/* Sobre fundos escuros (vinho, verde, ferrugem) */
+.light { --b-bg: var(--pessego); --b-fg: var(--vinho); --b-border: var(--pessego); }
+.light:hover { --b-bg: var(--papel); --b-border: var(--papel); }
+.ghost { --b-bg: transparent; --b-fg: currentColor; --b-border: transparent; padding-inline: 4px; min-height: 44px; text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* Botões que seguem a cor da cena/página (--fg é o texto, --bg o fundo) */
+.scene { --b-bg: var(--fg); --b-fg: var(--bg); --b-border: var(--fg); }
+.sceneGhost { --b-bg: transparent; --b-fg: var(--fg); --b-border: var(--fg); }
+@media (hover: hover) {
+  .scene:hover { --b-bg: transparent; --b-fg: var(--fg); }
+  .sceneGhost:hover { --b-bg: var(--fg); --b-fg: var(--bg); }
+}
+
+.small { min-height: 44px; padding: 0 18px; font-size: 0.9375rem; }
+.block { width: 100%; }
+
+/* ---------- Etiqueta ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
+  border: var(--line) solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tagSolid { background: var(--vinho); border-color: var(--vinho); color: var(--pessego); }
+
+/* ---------- Aviso (alerta) ---------- */
+.alert {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 10px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.alert svg { width: 22px; height: 22px; margin-top: -1px; }
+/* Fundo tingido da própria cor do texto: funciona em qualquer cor de página */
+.alertInfo { color: var(--tinta); background: color-mix(in srgb, currentColor 10%, transparent); }
+.alertSuccess { color: var(--verde); background: color-mix(in srgb, currentColor 10%, transparent); }
+.alertWarning { color: var(--ferrugem); background: color-mix(in srgb, currentColor 10%, transparent); }
+.alert strong { font-weight: 800; }
+
+/* ---------- Campo ---------- */
+.field { display: grid; gap: 8px; }
+.label { font-size: var(--text-sm); font-weight: 800; letter-spacing: 0.01em; }
+.optional { font-weight: var(--body-weight); color: var(--tinta-suave); }
+.control {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: var(--line) solid rgba(43, 29, 26, 0.35);
+  border-radius: var(--radius);
+  background: #fff;
+  /* Campo sempre branco com texto escuro, em qualquer cor de página */
+  color: #2b1d1a;
+  font-size: 1rem; /* 16px: evita o zoom automático no iOS */
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.control::placeholder { color: #8a7770; }
+.control:focus { outline: none; border-color: #631c21; box-shadow: 0 0 0 3px rgba(99, 28, 33, 0.25); }
+:global([data-palette]) .control:focus { box-shadow: 0 0 0 3px var(--fg); }
+.control[aria-invalid="true"] { border-color: var(--ferrugem); }
+select.control { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+.hint { font-size: var(--text-sm); color: var(--tinta-suave); }
+.error { font-size: var(--text-sm); color: var(--ferrugem); font-weight: 800; }
+
+.check {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.check input { width: 22px; height: 22px; margin: 0; }
+
+/* ---------- Painel (cartão sem sombra) ---------- */
+.panel {
+  padding: clamp(20px, 3vw, 32px);
+  border: var(--line) solid var(--linha);
+  border-radius: var(--radius-lg);
+  background: var(--panel-bg, transparent);
+  color: var(--panel-fg, inherit);
+}
+
+/* ---------- Logo (máscara: assume a cor do texto) ---------- */
+.logoMark, .logoFull {
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+.logoMark { --logo: url("/brand/logo-cb.png"); aspect-ratio: 903 / 609; }
+.logoFull { --logo: url("/brand/logo-casa-brasilia-vinho.png"); aspect-ratio: 800 / 383; }

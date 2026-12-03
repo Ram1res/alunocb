@@ -1,0 +1,9 @@
+.mark { display: block; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.markText { font-size: 10px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+
+/* Elementos mínimos tirados dos logos, na cor da universidade */
+.accent { display: inline-block; flex: none; background: var(--u); }
+.bar { width: 5px; height: 22px; border-radius: 0 0 2px 2px; }      /* CEUB: a barra do "B" */
+.diamond { width: 11px; height: 11px; border-radius: 2px; transform: rotate(45deg); }  /* Estácio: o losango */
+.dash { width: 22px; height: 6px; }                                 /* IDP: o traço grosso */
+.dot { width: 8px; height: 8px; border-radius: 50%; }               /* sem logo: um ponto */

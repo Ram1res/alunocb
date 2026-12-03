@@ -1,0 +1,106 @@
+/* Painel: informativo e calmo. Texto em tamanho de leitura, títulos de seção
+   discretos, uma coisa de cada vez. Cores da Casa Brasília; a universidade só
+   aparece no logo e no detalhe --u. */
+
+.hello { display: grid; gap: 10px; padding-bottom: var(--space-6); border-bottom: 1px solid rgba(99, 28, 33, 0.14); }
+.uniRow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 14px; font-weight: 600; color: #5a4540; }
+.uniRow img { height: 26px; width: auto; }
+.uniName { font-weight: 800; color: var(--vinho); }
+.sep { width: 1px; height: 18px; background: rgba(99, 28, 33, 0.25); }
+.title { margin: 6px 0 0; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1; letter-spacing: -0.045em; color: var(--vinho); }
+.intro { max-width: 52ch; margin: 0; font-size: 1.0625rem; color: #5a4540; }
+.status { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 4px 12px; border-radius: 999px; background: #fff6ee; color: var(--vinho); font-size: 13px; font-weight: 800; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--u); }
+
+.layout { display: grid; gap: var(--space-7); align-items: start; }
+.main, .side { display: grid; gap: var(--space-7); align-content: start; }
+@media (min-width: 980px) {
+  .layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: clamp(40px, 5vw, 72px); }
+  .side { position: sticky; top: 96px; }
+}
+
+.block { display: grid; gap: var(--space-4); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.025em; color: var(--vinho); }
+.count { font-size: 13px; font-weight: 600; color: #5a4540; }
+
+/* Para fazer agora */
+.steps { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(99, 28, 33, 0.14); }
+.step { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(99, 28, 33, 0.14); }
+.stepMark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #a44728; color: #fff; font-size: 13px; font-weight: 800; }
+.step[data-done] .stepMark { background: #fff6ee; color: #a44728; }
+.stepText { display: grid; gap: 2px; }
+.stepTitle { margin: 0; font-weight: 800; color: var(--tinta); }
+.step[data-done] .stepTitle { color: #5a4540; }
+.stepDetail { margin: 0; font-size: 14px; color: #5a4540; }
+.stepLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fff6ee;
+  color: var(--vinho);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.step[data-first] .stepLink { background: #a44728; color: #fff; }
+.step:not([data-done]):not([data-first]) .stepLink { background: transparent; box-shadow: inset 0 0 0 1px rgba(164, 71, 40, 0.5); color: #a44728; }
+@media (hover: hover) {
+  .stepLink:hover { background: #631c21 !important; color: #fff !important; }
+}
+@media (max-width: 560px) {
+  .step { grid-template-columns: 30px minmax(0, 1fr); }
+  .stepLink { grid-column: 2; justify-self: start; min-height: 36px; }
+}
+
+/* Family Day: um cartão terracota, compacto */
+.fd { display: grid; gap: var(--space-5); align-items: center; padding: clamp(22px, 3vw, 32px); border-radius: 16px; }
+@media (min-width: 640px) { .fd { grid-template-columns: minmax(0, 1fr) auto; } }
+.fdText { display: grid; gap: 8px; justify-items: start; }
+.fdTitle { margin: 0; font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 0.95; letter-spacing: -0.045em; }
+.fdLead { margin: 0; max-width: 34ch; }
+.fdWhen { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.fdWhen :global(.serif) { text-transform: capitalize; font-size: 1.1em; }
+.fdSmall { margin: 0; font-size: 14px; font-weight: 600; }
+.fdLink { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; font-weight: 800; text-decoration: none; }
+.fdDays { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+/* Serviços previstos */
+.services { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(99, 28, 33, 0.14); }
+.service { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(99, 28, 33, 0.14); }
+.serviceIcon { color: #a44728; }
+.serviceName { margin: 0; font-weight: 800; color: var(--tinta); }
+.serviceLine { margin: 0; font-size: 14px; color: #5a4540; }
+.serviceTag { font-size: 12px; font-weight: 700; color: #5a4540; white-space: nowrap; }
+.serviceTag[data-mine] { padding: 3px 10px; border-radius: 999px; background: #ffd9b6; color: #631c21; }
+@media (max-width: 560px) {
+  .service { grid-template-columns: 34px minmax(0, 1fr); }
+  .serviceTag { grid-column: 2; justify-self: start; }
+}
+
+/* Datas importantes */
+.dates { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.date { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; padding: 8px; margin: -8px; border-radius: 12px; color: #a44728; text-decoration: none; transition: background-color 200ms ease; }
+@media (hover: hover) { .date:hover { background: #fff6ee; } }
+.dateTitle { display: block; font-weight: 800; color: var(--tinta); }
+.dateDetail { display: block; font-size: 14px; color: #5a4540; }
+
+/* Destaque do topo */
+.feature { display: grid; gap: 10px; padding: clamp(20px, 3vw, 30px); border-radius: 16px; }
+.featureRow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); color: #a44728; }
+.featureTitle { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.05; letter-spacing: -0.035em; color: var(--vinho); }
+.featureText { display: grid; gap: 8px; justify-items: start; flex: 1 1 260px; max-width: 58ch; margin: 0; color: var(--tinta); }
+.featureText p { margin: 0; }
+.featureLink { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: #a44728; color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
+@media (hover: hover) { .featureLink:hover { background: #631c21; } }
+
+/* Seu pacote */
+.headLink { font-size: 14px; font-weight: 800; color: #a44728; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.myPkg { display: grid; gap: 10px; padding: 18px 20px; border: 1px solid rgba(99, 28, 33, 0.16); border-radius: 14px; }
+.myPkgName { margin: 0; font-size: 1.125rem; font-weight: 800; color: var(--vinho); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 4px 12px; border-radius: 999px; background: #fff6ee; color: #631c21; font-size: 13px; font-weight: 700; }

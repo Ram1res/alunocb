@@ -1,0 +1,336 @@
+/* Página de entrada. Roteiro: docs/storyboard.md.
+   Tudo pequeno e calmo: o capelo é o protagonista e o conteúdo passa por ele.
+   Sem JavaScript, cada trecho tem a própria cor; com JavaScript, a tela inteira
+   tem uma cor por vez (--bg/--fg na raiz, trocadas por StoryMotion). */
+
+.story { position: relative; }
+.story[data-flip="on"] { color: var(--fg); }
+
+.scene {
+  --bg: var(--scene-bg);
+  --fg: var(--scene-fg);
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+}
+.story[data-flip="on"] .scene {
+  --bg: inherit;
+  --fg: inherit;
+  background: transparent;
+}
+
+.tiny {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Aparecer ao entrar na tela (só com movimento) */
+.story[data-motion="on"] [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+}
+.story[data-motion="on"] [data-reveal][data-in] { opacity: 1; transform: none; }
+
+/* ---------- 01. Abertura ---------- */
+.opening {
+  --slot: min(260px, 22vw);
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+.openingMark { position: absolute; top: max(80px, 13vh); left: 50%; transform: translateX(-50%); }
+.openingTitle {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 50%;
+  display: grid;
+  grid-template-columns: 1fr var(--slot) 1fr;
+  align-items: center;
+  /* Afastados do capelo */
+  column-gap: clamp(28px, 4vw, 72px);
+  margin: 0;
+  font-size: clamp(34px, 4.2vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  transform: translateY(-50%);
+}
+.openingLeft { justify-self: end; white-space: nowrap; }
+.openingRight { justify-self: start; white-space: nowrap; }
+.capSlot { display: grid; place-items: center; height: calc(var(--slot) * 0.75); }
+.poster { width: 92%; height: auto; transition: opacity 600ms var(--ease-out); }
+.story[data-3d="on"] .poster { opacity: 0; }
+.openingActions {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + max(150px, 24vh));
+  display: flex;
+  gap: var(--space-3);
+  transform: translateX(-50%);
+}
+@media (max-width: 899px) {
+  .opening { --slot: 30vw; }
+  .openingTitle { left: 10px; right: 10px; column-gap: 14px; font-size: clamp(24px, 7.4vw, 34px); }
+  .openingActions { width: max-content; }
+}
+
+/* Entrada da abertura depois da tela de carregamento (data-entered, só com movimento):
+   "Área do" e "aluno" chegam dos lados, o logo desce e os botões sobem. */
+.story[data-motion="on"] :is(.openingLeft, .openingRight, .openingMark, .openingActions) {
+  transition: opacity 900ms cubic-bezier(0.22, 0.8, 0.3, 1), translate 900ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.story[data-motion="on"]:not([data-entered]) .openingLeft { opacity: 0; translate: -48px 0; }
+.story[data-motion="on"]:not([data-entered]) .openingRight { opacity: 0; translate: 48px 0; }
+.story[data-motion="on"]:not([data-entered]) .openingMark { opacity: 0; translate: 0 -12px; }
+.story[data-motion="on"]:not([data-entered]) .openingActions { opacity: 0; translate: 0 18px; }
+.story[data-motion="on"]:not([data-entered]) .poster { opacity: 0; }
+.story[data-motion="on"][data-entered] .openingMark { transition-delay: 100ms; }
+.story[data-motion="on"][data-entered] .openingActions { transition-delay: 450ms; }
+
+/* ---------- 02. Serviços ---------- */
+.services { padding: 16vh var(--gutter) 0; }
+.services .tiny { text-align: center; margin-bottom: 18vh; font-size: 14px; font-weight: 600; }
+.services .tiny strong { font-weight: 800; }
+.servicesWine { padding-top: 28vh; padding-bottom: 22vh; }
+.serviceList {
+  --w: min(280px, 30vw);
+  display: flex;
+  flex-direction: column;
+  gap: 28vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service { display: grid; gap: 10px; width: var(--w); }
+/* À esquerda e à direita do meio da tela, onde o capelo desce */
+.service[data-side="left"] { margin-left: calc(25% - var(--w) / 2); }
+.service[data-side="right"] { margin-left: calc(75% - var(--w) / 2); }
+.serviceIcon { width: 40px; height: 40px; }
+.serviceName { margin: 4px 0 0; font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+.serviceLine { max-width: 26ch; font-size: 15px; line-height: 1.5; }
+@media (max-width: 899px) {
+  .serviceList { --w: 36vw; gap: 32vh; }
+  .service[data-side="left"] { margin-left: 0; }
+  .service[data-side="right"] { margin-left: auto; }
+  .serviceName { font-size: 22px; }
+  .serviceLine { font-size: 14px; }
+}
+
+/* ---------- 02. "Sua formatura está chegando" ---------- */
+.arrival { min-height: 100vh; min-height: 100svh; }
+.story[data-motion="on"] .arrival { height: 190vh; }
+.arrivalStage { position: relative; display: grid; place-items: center; height: 100vh; height: 100svh; padding: 0 var(--gutter); text-align: center; }
+.story[data-motion="on"] .arrivalStage { position: sticky; top: 0; }
+
+/* ---------- Cartão de conversa ---------- */
+.chat { min-height: 100vh; min-height: 100svh; }
+.story[data-motion="on"] .chat { height: 150vh; }
+.chatStage { position: relative; display: grid; place-items: center; height: 100vh; height: 100svh; padding: 0 var(--gutter); }
+.story[data-motion="on"] .chatStage { position: sticky; top: 0; }
+
+/* ---------- Calendário (o palco fixo está em calendar.module.css) ---------- */
+.story[data-motion="on"] .calendar { height: 200vh; }
+
+/* ---------- "Mas antes" (o palco fixo está em before.module.css) ---------- */
+.story[data-motion="on"] .before { height: 210vh; }
+
+/* ---------- 03. Family Day ---------- */
+.familyDay { --p: 1; }
+.story[data-motion="on"] .familyDay { height: 180vh; }
+.fdStage { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+.story[data-motion="on"] .fdStage { position: sticky; top: 0; }
+.fdPhoto {
+  /* --q: 0 = foto grande no meio; 1 = cartão à direita */
+  --q: clamp(0, calc((var(--p) - 0.15) / 0.55), 1);
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  /* Começa na tela inteira e vai para o cartão à direita, com cantos arredondados */
+  clip-path: inset(calc(20% * var(--q)) calc(8% * var(--q)) calc(20% * var(--q)) calc(56% * var(--q)) round calc(26px * var(--q)));
+  will-change: clip-path;
+}
+.fdPhoto img { object-fit: cover; object-position: 50% 30%; will-change: transform; }
+/* No computador o cartão fica à direita: a foto anda junto, para a família ficar no centro dele */
+@media (min-width: 900px) {
+  .fdPhoto img { transform: translate(calc(var(--q) * 24vw), calc(var(--q) * 5vh)) scale(calc(1 - var(--q) * 0.38)); transform-origin: 50% 45%; }
+}
+/* No celular o cartão fica em cima: a foto encolhe e sobe para a família caber nele */
+@media (max-width: 899px) {
+  /* A imagem fica na proporção real (16:9, mais larga que a tela) para poder encolher sem abrir vãos */
+  .fdPhoto img { left: 50% !important; width: auto !important; max-width: none; aspect-ratio: 16 / 9; transform: translateX(-50%) translateY(calc(var(--q) * -12vh)) scale(calc(1 - var(--q) * 0.55)); transform-origin: 50% 45%; }
+}
+.fdText {
+  --t: clamp(0, calc((var(--p) - 0.62) * 4), 1);
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 40%;
+  opacity: var(--t);
+  transform: translateY(calc(-50% + (1 - var(--t)) * 24px));
+}
+.fdTitle { margin: 0; font-size: clamp(28px, 3.2vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.fdLead { max-width: 24ch; font-size: 18px; line-height: 1.45; }
+@media (max-width: 899px) {
+  .fdPhoto {
+    clip-path: inset(calc(14% * var(--q)) calc(6% * var(--q)) calc(48% * var(--q)) calc(6% * var(--q)) round calc(22px * var(--q)));
+  }
+  .fdText { top: auto; right: var(--gutter); bottom: 9%; max-width: none; transform: translateY(calc((1 - var(--t)) * 24px)); }
+}
+
+/* ---------- 04. História ---------- */
+.history { display: grid; place-items: center; min-height: 60vh; padding: 0 var(--gutter); text-align: center; }
+.historyText { max-width: 26ch; margin: 0; font-size: clamp(22px, 2.3vw, 32px); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.historyText strong { font-weight: 800; letter-spacing: -0.03em; }
+
+/* ---------- 05. Entrar ---------- */
+.enter {
+  overflow: hidden;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-6);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+.enterGrid {
+  /* Textura da Casa Brasília: grade de linhas finas (16 × 9; 4 × 9 no celular) */
+  --cols: 16;
+  --rows: 9;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(to right, color-mix(in srgb, currentColor 18%, transparent) 0 1px, transparent 1px calc(100% / var(--cols))),
+    repeating-linear-gradient(to bottom, color-mix(in srgb, currentColor 18%, transparent) 0 1px, transparent 1px calc(100% / var(--rows)));
+}
+@media (max-width: 899px) { .enterGrid { --cols: 4; } }
+.enterTitle, .enterActions { position: relative; }
+.enterPhoto { object-fit: cover; object-position: 72% 30%; }
+/* Sem véu colorido: o fundo cinza da foto já dá contraste ao texto pêssego.
+   No celular, uma sombra neutra embaixo, atrás do convite. */
+.enterShade { position: absolute; inset: 0; }
+@media (min-width: 900px) {
+  .enter { justify-content: start; justify-items: start; text-align: left; padding-left: max(var(--gutter), 8vw); }
+  .enter .enterActions { justify-content: flex-start; }
+}
+@media (max-width: 899px) {
+  .enter { align-content: end; padding-bottom: 14vh; }
+  .enterShade { background: linear-gradient(to bottom, transparent 35%, rgba(24, 20, 19, 0.78) 80%); }
+}
+.enterShade { z-index: 1; }
+.enterGrid { z-index: 1; }
+.enterTitle, .enterActions { z-index: 2; }
+.enterTitle { max-width: 14ch; margin: 0; font-size: clamp(28px, 3.6vw, 52px); font-weight: 800; line-height: 1.02; letter-spacing: -0.04em; }
+.enterActions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+
+/* ---------- Capelo 3D ---------- */
+.capLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+.capLayer[data-ready="true"] { opacity: 1; }
+.capLayer[data-hidden="true"] { visibility: hidden; }
+.capLayer canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* Rodapé da página de entrada: as cores da última tela (fundo branco, letras vinho) */
+.storyFooter :global(footer) { background: #fff; color: #631c21; border-top: 0; }
+.storyFooter :global(footer) p { color: inherit; opacity: 0.85; }
+
+/* ---------- Menu: retângulo de cantos arredondados, como no site da Casa Brasília ----------
+   Invertido em relação à tela: fundo na cor do texto, letras na cor do fundo.
+   Escondido na abertura; desce quando a abertura fica para trás. */
+.pill {
+  position: fixed;
+  z-index: 40;
+  top: 14px;
+  left: max(5vw, calc(50% - 580px));
+  right: max(5vw, calc(50% - 580px));
+  height: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 24px;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 0 8px 30px rgba(40, 24, 18, 0.14);
+  transform: translateY(calc(-100% - 24px));
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pill[data-visible] { transform: none; }
+.pill :focus-visible { outline-color: currentColor; }
+.pillBrand { display: inline-flex; align-items: center; gap: 12px; width: fit-content; min-height: 44px; }
+.pillLabel, .pillNav a { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.pillNav { display: flex; justify-content: flex-end; align-items: center; gap: 28px; }
+.pillNav a { display: inline-flex; align-items: center; min-height: 44px; }
+.pillCta { font-weight: 800 !important; }
+/* Sem linha embaixo das palavras */
+.pill a { text-decoration: none; }
+@media (max-width: 899px) {
+  .pill { top: 10px; left: 12px; right: 12px; height: 52px; grid-template-columns: auto 1fr; padding: 0 16px; }
+  .pillLabel { display: none; }
+  .pillNav { gap: 20px; }
+}
+
+/* ---------- Tela de carregamento: "Espaço Aluno" sobre a grade da Casa Brasília ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #ffd9b6;
+  color: #a44728;
+  /* Rede de segurança: se o JavaScript falhar, some sozinha */
+  animation: loaderFade 500ms 6s forwards;
+}
+/* Saída: a palavra e a barra sobem e somem; depois a tela inteira sobe (cortina). */
+.loader[data-done] { animation: loaderLift 900ms cubic-bezier(0.76, 0, 0.24, 1) 250ms forwards; }
+.loader[data-done] .loaderInner { animation: loaderInnerOut 450ms cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes loaderInnerOut { to { opacity: 0; transform: translateY(-18px); } }
+:global(html[data-loaded]) .loader { display: none; }
+.loaderGrid {
+  --cols: 16;
+  --rows: 9;
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(to right, rgba(164, 71, 40, 0.12) 0 1px, transparent 1px calc(100% / var(--cols))),
+    repeating-linear-gradient(to bottom, rgba(164, 71, 40, 0.12) 0 1px, transparent 1px calc(100% / var(--rows)));
+}
+.loaderInner { position: relative; display: grid; justify-items: center; gap: 18px; }
+.loaderWord { margin: 0; font-size: clamp(22px, 2.2vw, 32px); font-weight: 800; letter-spacing: -0.03em; }
+.loaderBar { width: min(200px, 50vw); height: 2px; overflow: hidden; background: rgba(164, 71, 40, 0.18); }
+.loaderBar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform: scaleX(var(--load, 0.3));
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out);
+}
+@media (max-width: 899px) { .loaderGrid { --cols: 4; } }
+@keyframes loaderFade { to { opacity: 0; visibility: hidden; } }
+@keyframes loaderLift { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .loader[data-done] { animation: loaderFade 200ms forwards; }
+  .loader[data-done] .loaderInner { animation: none; }
+}

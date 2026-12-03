@@ -1,0 +1,166 @@
+@import "../styles/tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  min-height: 100svh;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-sans);
+  font-weight: var(--body-weight);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+/* Superfícies do navegador também seguem a marca */
+::selection { background: var(--vinho); color: var(--pessego); }
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+input, textarea, select { accent-color: var(--vinho); }
+html { scrollbar-color: var(--taupe) transparent; }
+
+/* Textura de papel: ruído leve em SVG, sem imagem externa */
+.paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  background: var(--vinho);
+  color: var(--pessego);
+  font-weight: 800;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus-visible { transform: none; }
+
+.stack { position: relative; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Entrada das telas da área logada (ver app/u/[slug]/template.tsx) */
+.page-enter { animation: page-enter 260ms var(--ease-out) both; }
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* Página de entrada: o fundo da janela é sempre a cor da cena atual (uma cor por tela). */
+html[data-scene] body { background: var(--bg); }
+/* Na página de entrada, seleção e barra de rolagem seguem a cor da tela */
+html[data-scene] ::selection { background: var(--fg); color: var(--bg); }
+html[data-scene] { scrollbar-color: color-mix(in srgb, var(--fg) 55%, transparent) var(--bg); }
+
+/* ---------- Área logada: uma cor por página (paleta do vídeo) ----------
+   [data-palette] define o fundo e o texto de um trecho e remapeia as cores da
+   marca usadas pelos componentes: dentro dele, "vinho/tinta" = cor do texto e
+   "pêssego/papel" = cor do fundo. Assim botões, etiquetas e linhas funcionam em
+   qualquer tom, e um cartão invertido é só outro [data-palette] por dentro.
+   Pares: vinho × pêssego 9,2:1; terracota × pêssego 4,5:1 (sem texto fino). */
+[data-palette] {
+  --tinta: var(--fg);
+  --tinta-suave: var(--fg);
+  --vinho: var(--fg);
+  --ferrugem: var(--fg);
+  --verde: var(--fg);
+  --pessego: var(--bg);
+  --papel: var(--bg);
+  --linha: color-mix(in srgb, var(--fg) 30%, transparent);
+  background: var(--bg);
+  color: var(--fg);
+}
+[data-palette="vinho"] { --bg: #631c21; --fg: #ffd9b6; }
+[data-palette="terracota"] { --bg: #a44728; --fg: #ffd9b6; }
+[data-palette="pessego"] { --bg: #ffd9b6; --fg: #631c21; }
+[data-palette="marfim"] { --bg: #fff6ee; --fg: #631c21; }
+
+/* ---------- Área logada: produto da Casa Brasília, com toques da universidade ----------
+   Fundo branco, títulos em vinho, destaques em terracota (como o site principal).
+   A universidade aparece só em detalhes: o logo, um elemento pequeno do logo e
+   a cor --u (ponto e fio de destaque). */
+.app-shell {
+  --bg: #ffffff;
+  --fg: #631c21;
+  --u: #a44728;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #ffffff;
+  color: var(--tinta);
+}
+.app-shell[data-uni="ceub"] { --u: #c70383; }
+.app-shell[data-uni="idp"] { --u: #111111; }
+.app-shell[data-uni="estacio"] { --u: #2a5d8c; }
+.app-shell[data-uni="thomas-jefferson"] { --u: #a44728; }
+html[data-app] body { background: #ffffff; }
+.app-shell ::selection { background: #ffd9b6; color: #631c21; }

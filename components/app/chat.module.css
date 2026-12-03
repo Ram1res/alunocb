@@ -1,0 +1,32 @@
+/* Cartão de conversa dos avisos (cores pelo [data-palette] da janela e do balão). */
+.window { display: grid; gap: 14px; align-content: start; padding: 16px 16px 20px; border-radius: 16px; }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.thread { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+.message { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: start; }
+.avatar { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid currentColor; border-radius: 50%; }
+.bubble { display: grid; gap: 6px; justify-items: start; padding: 12px 16px 14px; border-radius: 4px 14px 14px 14px; }
+/* Lido: balão vazado, na cor da janela */
+.bubble:not([data-unread]) { --bg: #a44728; --fg: #ffd9b6; border: 1px solid color-mix(in srgb, currentColor 55%, transparent); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+.flag { padding: 2px 8px; border: 1px solid currentColor; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.flagSolid { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+.title { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.015em; }
+.title a { text-decoration: none; }
+.title a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.empty { margin: 0; }
+.foot { display: flex; justify-content: flex-end; }
+.open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+}

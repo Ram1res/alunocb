@@ -1,0 +1,2 @@
+.legal { display: grid; gap: var(--space-5); max-width: 68ch; min-height: 50vh; padding: var(--space-8) var(--gutter) var(--space-9); }
+.legal h1 { font-size: var(--display-2); color: var(--vinho); }

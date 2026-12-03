@@ -1,0 +1,111 @@
+/* Cartão de conversa. Estado final (sem movimento) primeiro; a sequência só
+   existe com data-motion="on" e começa quando o cartão recebe data-in:
+   0 ms aparece deitado · 600 ms fica em pé · 1200 ms o painel abre ·
+   1700 ms INFORMATIVO é digitado · depois DATAS. */
+
+.card {
+  --terra: #a44728;
+  --pess: #ffd9b6;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 14px;
+  width: min(340px, 78vw);
+  height: min(540px, 66vh);
+  padding: 16px 16px 18px;
+  border-radius: 16px;
+  background: var(--terra);
+  color: var(--pess);
+  overflow: hidden;
+}
+.dots { display: flex; gap: 4px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.message { display: flex; align-items: flex-start; gap: 8px; }
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  color: var(--pess);
+}
+.bubble {
+  position: relative;
+  margin: 2px 0 0;
+  padding: 8px 12px;
+  border-radius: 4px 10px 10px 10px;
+  background: var(--pess);
+  color: var(--terra);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  max-width: 20ch;
+}
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  padding: 20px 18px;
+  border-radius: 12px;
+  background: var(--pess);
+  color: var(--terra);
+}
+.item { display: grid; justify-items: start; gap: 6px; }
+.itemTitle { margin: 0; font-size: clamp(30px, 3vw, 40px); font-weight: 800; line-height: 0.9; letter-spacing: -0.02em; }
+.line { display: block; }
+.open {
+  display: block;
+  width: 46px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--terra);
+  color: var(--pess);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+/* ---------- Sequência (só com movimento) ----------
+   As transições ficam só no estado [data-in]: assim, ao ligar o modo com
+   movimento, o cartão vai direto para o estado inicial, sem animar. */
+:global([data-motion="on"]) .card { width: min(520px, 88vw); height: 170px; opacity: 0; transform: translateY(24px); }
+:global([data-motion="on"]) .card[data-in] {
+  width: min(340px, 78vw);
+  height: min(540px, 66vh);
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 450ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    transform 450ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    width 600ms cubic-bezier(0.65, 0, 0.35, 1) 600ms,
+    height 600ms cubic-bezier(0.65, 0, 0.35, 1) 600ms;
+}
+
+/* O painel nasce como um quadradinho no meio e cresce */
+:global([data-motion="on"]) .panel { opacity: 0; transform: scale(0.08); }
+:global([data-motion="on"]) .card[data-in] .panel {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 200ms linear 1200ms,
+    transform 500ms cubic-bezier(0.22, 0.8, 0.3, 1) 1250ms;
+}
+
+/* Digitação: cada letra aparece no seu momento (--t) */
+:global([data-motion="on"]) .ch { opacity: 0; }
+:global([data-motion="on"]) .card[data-in] .ch { opacity: 1; transition: opacity 0ms linear var(--t); }
+:global([data-motion="on"]) .open { opacity: 0; transform: translateY(6px); }
+:global([data-motion="on"]) .card[data-in] .open {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 300ms cubic-bezier(0.22, 0.8, 0.3, 1) var(--t),
+    transform 300ms cubic-bezier(0.22, 0.8, 0.3, 1) var(--t),
+    background-color 200ms var(--ease-out);
+}

@@ -1,0 +1,26 @@
+.countdown { display: grid; gap: 10px; }
+.row { display: flex; gap: clamp(14px, 2.4vw, 28px); align-items: flex-start; }
+.unit { display: grid; gap: 6px; }
+.digits { display: flex; }
+.digit {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 520ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.strip > span { height: 1em; line-height: 1; }
+.label, .note { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.note { opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) {
+  .strip { transition: none; }
+}
