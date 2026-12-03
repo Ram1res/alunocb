@@ -25,7 +25,7 @@ Todas com a senha `demo1234`:
 - Estácio: `aluno.estacio@example.com` (cadastro aguardando confirmação, para ver esse estado)
 - Thomas Jefferson: `aluna.tj@example.com`
 
-Cada universidade tem um tema próprio na área logada (fundo branco ou laranja, cor de destaque e logo oficial de `public/universidades`). A Thomas Jefferson ainda aparece só pelo nome, sem logo. Pacotes, prazos, datas, horários e avisos são de exemplo.
+A área logada é um produto da Casa Brasília. A universidade aparece em detalhes: o logo oficial pequeno (`public/universidades`), um elemento do logo e uma cor. A Thomas Jefferson ainda aparece só pelo nome, sem logo. Pacotes, prazos, datas, horários e avisos são de exemplo.
 - Cadastro confirmado na hora: use a matrícula `IDP-0002` ao se cadastrar no IDP. Qualquer outro e-mail ou matrícula resulta em "Aguardando confirmação da equipe".
 
 ## O que é simulado (e onde trocar)
@@ -55,15 +55,15 @@ proxy.ts              checagem otimista de sessão (o antigo middleware)
 
 ## Movimento e 3D
 
-- O capelo é construído em Three.js (`components/story/Cap3D.tsx`), sem arquivo de modelo.
-- Ele carrega em pedaço próprio, só na página de entrada, na primeira interação ou alguns segundos depois de a página carregar.
-- Ele só desenha quando a rolagem muda (`frameloop="demand"`).
-- Animações de rolagem com GSAP ScrollTrigger; rolagem suave com Lenis, só com mouse ou trackpad.
-- **Sem movimento** (movimento reduzido, economia de dados, aparelho com pouca memória ou poucos núcleos): a página fica nos blocos estáticos e não baixa GSAP nem Three.
-- **Sem WebGL**: há movimento, mas o capelo fica no pôster (o ícone de linha).
-- A área logada nunca carrega Three nem GSAP.
+- **Capelo:** é construído em three.js puro (`components/story/Cap3D.tsx`), sem arquivo de modelo e sem `@react-three/fiber`.
+- **Carregamento:** o capelo vem em pedaço próprio, só na página de entrada, enquanto a tela "Espaço Aluno" está aberta.
+- **Desenho:** ele só redesenha quando algo muda: o giro, a rolagem ou a borla.
+- **Rolagem:** a suave usa Lenis, só com mouse ou trackpad. As animações de rolagem são CSS e um controlador leve (`components/story/StoryMotion.tsx`), sem GSAP.
+- **Sem movimento** (movimento reduzido, economia de dados, aparelho com pouca memória ou poucos núcleos): a página fica nos blocos estáticos e não baixa o three.
+- **Sem WebGL:** o capelo fica no pôster (`public/capelo-chapado.webp`).
+- **Área logada:** nunca carrega three.
 
-Licenças: `three`, `@react-three/fiber` e `lenis` são MIT. O `gsap` usa a licença gratuita padrão (<https://gsap.com/standard-license>), que permite uso comercial.
+Licenças: `three` e `lenis` são MIT.
 
 ## Pendências que dependem do dono do projeto
 
@@ -71,21 +71,51 @@ Licenças: `three`, `@react-three/fiber` e `lenis` são MIT. O `gsap` usa a lice
   - Gilroy Light e Regular. O texto corrido usa SemiBold atrás de `--body-weight` até a Light chegar.
   - Licença comercial da New York. O arquivo atual é de uso pessoal e tem um aviso no `@font-face`.
 - **Vetores oficiais** dos ícones (capelo, alianças, taça, caneta) e da estampa. Os atuais foram redesenhados a partir do manual e estão marcados como provisórios.
-- **Fotos reais** de Family Day e de formatura. As atuais estão marcadas `PROVISÓRIO`: uma é de outro evento da Chroma e a outra é de banco de imagens.
+- **Fotos:** as atuais são reais, enviadas pelo dono do projeto (`public/fotos`). Faltam fotos em resolução maior para o fundo do convite final.
+- **Logo da Thomas Jefferson** (as outras estão em `public/universidades`).
 - **Textos reais**, preços, datas e horários. Procure por `TODO(texto)`.
 - **Textos jurídicos** de Privacidade e Termos, com advogado. Procure por `TODO(texto jurídico)`.
 - **Modelo 3D final**, se desejado (`.glb` com compressão Draco ou meshopt e licença comercial).
 - **Próxima etapa**: login real, banco de dados, e-mail e WhatsApp, painel da equipe e o consentimento do responsável para menores de idade.
 
-## GitHub e deploy de teste
+## GitHub e deploy de teste (Vercel)
 
-Esta pasta é um projeto independente. Você pode enviar o conteúdo dela como raiz de um novo repositório, ou enviar o repositório maior e definir `area-do-aluno/GITHUB` como **Root Directory** na Vercel.
+Esta pasta é um **projeto independente**. Envie o conteúdo dela como **raiz de um repositório próprio**: ela não faz parte do repositório do site principal.
 
-O workflow do GitHub Actions executa `npm ci`, `npm run build` e `npm run typecheck` em cada push e pull request. Para testar o site interativo, use a Vercel ou um servidor Node.js; GitHub Pages não executa as Server Actions nem as sessões deste projeto.
+### 1. Antes de subir
 
-Na Vercel, deixe o framework Next.js ser detectado automaticamente e configure:
+- **Tire a pasta do Google Drive** (por exemplo, para `~/Projetos/area-do-aluno`). Isso vale também para qualquer pasta com `.git`. A sincronização do Drive corrompe a pasta `.git`: aparecem erros como `bad object`, `index.lock` e arquivos duplicados "(1)".
+- Não suba `node_modules`, `.next` nem `.env*`. O `.gitignore` já cuida disso.
+- **Fonte New York:** o arquivo em `public/fonts` é de **uso pessoal**. Num repositório público ou num site no ar, ele fica disponível para download. Use um repositório **privado** até ter a licença comercial, ou remova o arquivo. O CSS já cai para Georgia.
 
-- `SESSION_SECRET`: obrigatório em produção; gere um valor novo de pelo menos 32 caracteres e cadastre-o nas variáveis do projeto, nunca no GitHub.
-- `NEXT_PUBLIC_MAIN_SITE_URL`: opcional; URL do site institucional para exibir o link de retorno.
+### 2. GitHub
 
-Este projeto ainda usa contas e dados fictícios, armazenamento em memória e senha de demonstração. É somente para testes, não para receber dados reais nem para produção.
+```bash
+cd ~/Projetos/area-do-aluno        # a pasta copiada para fora do Drive
+git init -b main                   # se ainda não houver repositório
+git add -A
+git commit -m "Área do Aluno"
+git remote add origin https://github.com/<usuario>/<repositorio>.git
+git push -u origin main
+```
+
+O workflow `.github/workflows/ci.yml` roda `npm ci`, `npm run build` e `npm run typecheck` em cada push, com Node 22. Antes de subir, rode o mesmo localmente:
+
+```bash
+npm ci && npm run build && npm run typecheck
+```
+
+### 3. Vercel
+
+1. **Add New → Project:** importe o repositório. O framework Next.js é detectado sozinho, e o **Root Directory** é a raiz do repositório.
+2. **Settings → Environment Variables:**
+   - `SESSION_SECRET` (**obrigatório**): gere com `openssl rand -base64 32` e cadastre em Production e Preview. Sem ela, entrar e criar conta dão erro 500 com a mensagem "Defina SESSION_SECRET". Nunca coloque esse valor no GitHub.
+   - `NEXT_PUBLIC_MAIN_SITE_URL` (opcional): endereço do site institucional, para o link "Voltar ao site".
+3. **Redeploy** depois de cadastrar as variáveis: elas só valem para os builds novos.
+4. **No site principal**, cadastre `NEXT_PUBLIC_AREA_ALUNO_URL` com o endereço deste deploy, para o link "Área do aluno".
+
+### Limites da demonstração na Vercel
+
+- Os dados ficam **em memória**. Cadastros, reservas e escolhas somem quando a função reinicia, e podem não aparecer se a requisição cair em outra instância. Para testar, use as contas de demonstração.
+- Senha em texto e dados fictícios: **só para testes**, nunca para dados reais.
+- GitHub Pages não serve: o projeto precisa de servidor Node.js (Server Actions e sessões).
