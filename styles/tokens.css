@@ -1,0 +1,117 @@
+/* Tokens da Área do Aluno. Cores do manual de identidade da Casa Brasília. */
+
+/* Gilroy: só os pesos que existem nos arquivos do projeto (WOFF2 convertido dos TTF; o TTF fica de reserva).
+   O manual pede Gilroy Light no texto corrido; enquanto o arquivo não chega,
+   o texto usa SemiBold através de --body-weight. */
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/Gilroy-Thin.woff2") format("woff2"), url("/fonts/Gilroy-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/Gilroy-SemiBold.woff2") format("woff2"), url("/fonts/Gilroy-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/Gilroy-ExtraBold.woff2") format("woff2"), url("/fonts/Gilroy-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/Gilroy-RegularItalic.woff2") format("woff2"), url("/fonts/Gilroy-RegularItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+/* ATENÇÃO: este arquivo da New York é de LICENÇA PESSOAL. Não publicar em produção
+   sem licença comercial; trocar pelo arquivo licenciado ou por outra serifada. */
+@font-face {
+  font-family: "New York";
+  src: url("/fonts/NewYork-PersonalUse.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta da marca */
+  --pessego: #ffd9b6;
+  --ferrugem: #a44728;
+  --ocre: #b46e29;
+  --vinho: #631c21;
+  --taupe: #ae9984;
+  --verde: #273b3a;
+
+  /* Neutros derivados da paleta */
+  --papel: #fff6ee;
+  --tinta: #2b1d1a;
+  --tinta-suave: #5a4540; /* 7,6:1 sobre --papel */
+  --linha: rgba(43, 29, 26, 0.18);
+
+  /* Cada serviço tem uma cor de fundo e uma de texto, todas com contraste AA (≥ 4,5:1).
+     O ocre só passa com um texto quase preto; os tons da paleta ficam abaixo de 4,5:1 nele. */
+  --family-day-bg: var(--pessego);   --family-day-fg: var(--vinho);    /* 9,2:1 */
+  --fotografia-bg: var(--verde);     --fotografia-fg: var(--pessego);  /* 8,9:1 */
+  --album-bg: var(--taupe);          --album-fg: var(--tinta);         /* 5,9:1 */
+  --area-vip-bg: var(--vinho);       --area-vip-fg: var(--pessego);    /* 9,2:1 */
+  --baile-bg: var(--ferrugem);       --baile-fg: var(--papel);         /* 5,6:1 */
+  --colacao-bg: var(--papel);        --colacao-fg: var(--ferrugem);    /* 5,6:1 */
+  --formatura-bg: var(--ocre);       --formatura-fg: #160d0b;          /* 4,75:1 (marrom quase preto, derivado da tinta) */
+
+  /* Tipografia */
+  --font-sans: "Gilroy", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "New York", Georgia, "Times New Roman", serif;
+  --body-weight: 600; /* trocar para 300 quando a Gilroy Light chegar */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --display-1: clamp(3.25rem, 13vw, 11rem);
+  --display-2: clamp(2.5rem, 8vw, 6rem);
+  --display-3: clamp(1.75rem, 4.4vw, 3rem);
+
+  /* Espaço */
+  --gutter: clamp(20px, 5vw, 72px);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+  --section-pad: clamp(72px, 12vw, 160px);
+  --max: 1280px;
+
+  /* Forma e movimento */
+  --radius: 4px;
+  --radius-lg: 14px;
+  --line: 1px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+
+  --header-h: 64px;
+  --banner-h: 0px; /* a faixa de demonstração virou etiqueta no cabeçalho */
+}
+
+/* Cores da tela atual (página de entrada e, depois, área logada).
+   Registradas com @property para a troca animar como cor: a virada é da tela
+   inteira, em 400 ms com um único ease (ver components/story/sceneColors.ts). */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #631c21; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #ffd9b6; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #b46e29; }
+:root {
+  transition: --bg 400ms cubic-bezier(0.65, 0, 0.35, 1), --fg 400ms cubic-bezier(0.65, 0, 0.35, 1), --accent 400ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+}
